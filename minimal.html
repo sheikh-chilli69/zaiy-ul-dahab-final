@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Necklace Collection | Zaiy-ul-Niyab</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #faf8f5;
+            --card-bg: #f2ede6;
+            --plum-dark: #3b1b28;
+            --plum-accent: #582138;
+            --gold: #b8893a;
+            --gold-accent: #c2a15f;
+            --text-main: #2c2523;
+            --text-muted: #8c827a;
+            --border-color: #e6dfd8;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* Top Announcement */
+        .announcement {
+            background-color: var(--plum-dark);
+            color: #e6dfd8;
+            text-align: center;
+            padding: 9px 15px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--plum-dark);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 22px 40px;
+        }
+
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+
+        .nav-links a {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: #e9e2d8;
+            transition: color 0.3s;
+        }
+
+        .nav-links a.active, .nav-links a:hover { color: var(--gold-accent); }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 36px;
+            letter-spacing: 10px;
+            font-weight: 500;
+            color: #f5efe6;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-icons { display: flex; gap: 22px; justify-content: flex-end; align-items: center; }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #e9e2d8;
+            font-size: 15px;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover { color: var(--gold-accent); }
+
+        .badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: var(--gold-accent);
+            color: var(--plum-dark);
+            font-size: 8px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Drawers */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: 9999;
+            display: none;
+        }
+
+        .drawer-overlay.active { display: block; }
+
+        .cart-drawer-top {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: #FAF8F5;
+            z-index: 10000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+            transition: right 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer-top.active { right: 0; }
+
+        .cart-drawer-top .cart-body { flex-grow: 1; max-height: none; }
+
+        .cart-header, .wishlist-header {
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f4efe8;
+        }
+
+        .cart-header h3, .wishlist-header h3 {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--plum-dark);
+            letter-spacing: 2px;
+        }
+
+        .close-btn { background: none; border: none; font-size: 22px; color: var(--plum-dark); cursor: pointer; }
+
+        .cart-body, .wishlist-body { padding: 20px 40px; max-height: 250px; overflow-y: auto; }
+
+        .empty-text {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            padding: 25px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .drawer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .item-title { font-family: var(--font-heading); font-size: 18px; color: var(--plum-dark); }
+        .item-price { font-size: 12px; color: var(--text-muted); }
+
+        .remove-item { background: none; border: none; color: #b33939; cursor: pointer; font-size: 14px; padding: 5px; }
+
+        .cart-footer {
+            gap: 12px;
+            padding: 15px 40px 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: #f2ede6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .checkout-btn {
+            padding: 12px 30px;
+            background-color: var(--plum-dark);
+            color: #fff;
+            border: none;
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover { background-color: var(--plum-accent); }
+
+        .wishlist-drawer-right {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 380px;
+            height: 100vh;
+            background-color: #FAF8F5;
+            z-index: 10000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+            transition: right 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wishlist-drawer-right.active { right: 0; }
+
+        .wishlist-body { flex-grow: 1; max-height: none; }
+
+        /* Hero Section */
+        .hero-minimal {
+            text-align: center;
+            padding: 70px 20px 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-minimal .tagline {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .hero-minimal h1 {
+            font-family: var(--font-heading);
+            font-size: 64px;
+            font-weight: 300;
+            color: var(--plum-dark);
+            letter-spacing: 1px;
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .hero-minimal h1 em { font-style: italic; color: var(--plum-accent); }
+
+        .hero-minimal p {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            max-width: 550px;
+            margin: 0 auto 25px;
+        }
+
+        .divider { width: 40px; height: 1px; background-color: var(--plum-dark); margin: 0 auto 35px; opacity: 0.3; }
+
+        /* Collection sections */
+        .container { max-width: 1350px; margin: 20px auto 120px; padding: 0 40px; }
+
+        .minimal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 22px; }
+
+        .product-card { background: transparent; animation: cardIn 0.6s ease both; }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background-color: var(--card-bg);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .product-card:hover .img-wrapper img { transform: scale(1.04); }
+
+        .placeholder-text {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .placeholder-text i { font-size: 26px; opacity: 0.6; }
+
+        .tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--plum-dark);
+            color: #f5efe6;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            z-index: 10;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--plum-dark);
+            font-size: 16px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s, color 0.3s;
+            z-index: 10;
+        }
+
+        .wishlist-btn:hover, .wishlist-btn.active { opacity: 1; color: var(--plum-accent); }
+
+        .add-to-bag {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(59, 27, 40, 0.95);
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+            z-index: 10;
+        }
+
+        .product-card:hover .add-to-bag { opacity: 1; transform: translateY(0); }
+
+        .product-info { padding-top: 14px; text-align: center; }
+
+        .product-name {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--plum-dark);
+            margin-bottom: 2px;
+        }
+
+        .product-price { font-size: 11px; color: var(--text-muted); font-weight: 300; letter-spacing: 1px; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            background: var(--plum-dark);
+            color: #f5efe6;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s ease;
+            z-index: 11000;
+        }
+
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        footer { border-top: 1px solid var(--border-color); padding: 50px 20px; text-align: center; }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            letter-spacing: 8px;
+            color: var(--plum-dark);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .footer-copy { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
+
+        @media (max-width: 992px) {
+            .minimal-grid { grid-template-columns: repeat(3, 1fr); }
+            }
+
+        @media (max-width: 600px) {
+            .nav-container { padding: 16px 20px; }
+            .logo { font-size: 20px; letter-spacing: 4px; }
+            .nav-links { display: none; }
+            .nav-container { grid-template-columns: 1fr auto; }
+            .hero-minimal h1 { font-size: 42px; }
+            .container { padding: 0 20px; }
+            .minimal-grid { grid-template-columns: repeat(2, 1fr); gap: 26px 12px; }
+            .img-wrapper { height: 220px; }
+            .product-name { font-size: 15px; }
+            .add-to-bag { padding: 10px; font-size: 9px; }
+                        .cart-header, .cart-body, .cart-footer { padding-left: 20px; padding-right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY FOR DRAWERS -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeAllDrawers()"></div>
+
+    <!-- TOP BAG DRAWER -->
+    <div class="cart-drawer-top" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Shopping Bag</h3>
+            <button class="close-btn" onclick="closeAllDrawers()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="empty-text">Your bag is currently empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div id="cartTotal" style="font-size: 11px; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase;">Total Items: 0</div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- RIGHT WISHLIST DRAWER -->
+    <div class="wishlist-drawer-right" id="wishlistDrawer">
+        <div class="wishlist-header">
+            <h3>Your Wishlist</h3>
+            <button class="close-btn" onclick="closeAllDrawers()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="wishlist-body" id="wishlistBody">
+            <div class="empty-text">Your wishlist is empty.</div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="announcement">Complimentary Express Worldwide Shipping</div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="minimal.html" class="active">Minimal</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+
+            <a href="index.html" class="logo">Zaiy-ul-dahab</a>
+
+            <div class="nav-icons">
+                <button class="icon-btn" onclick="openWishlist()"><i class="fa-regular fa-heart"></i><span class="badge" id="wishlistBadge">0</span></button>
+                <button class="icon-btn" onclick="openCart()"><i class="fa-solid fa-bag-shopping"></i><span class="badge" id="cartBadge">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Top Hero Section -->
+    <section class="hero-minimal">
+        <div class="tagline">Layer Them Up</div>
+        <h1>The <em>Necklace</em> Edit</h1>
+        <p>Twenty understated necklaces, from bare threads to gentle pendants. Designed to sit close, shine softly and layer beautifully.</p>
+        <div class="divider"></div>
+    </section>
+
+    <!-- Product Sections -->
+    <div class="container" id="collections"></div>
+
+<!-- Footer -->
+    <footer>
+        <div class="footer-logo">Zaiy-ul-Niyab</div>
+        <p class="footer-copy">&copy; 2026 Zaiy-ul-Niyab Jewellery. Essential Elegance.</p>
+    </footer>
+
+    <script>
+        // ===== Products =====
+        // Har line: [naam, price, tag, image]
+        // - tag: "New", "Bestseller" ya "" (khali)
+        // - image: apni image ka file name (jaise "melora.jpg").
+        //   Khali "" chhor do to automatic "minimal-necklace1.jpg", "minimal-necklace2.jpg"... use hoga.
+        // Image file isi folder mein rakho jahan minimal.html hai (ya folder ke saath likho: "images/melora.jpg")
+        const necklaceData = [
+            ["melora", 1000, "hania", "minimage1.jpg"],
+            ["Élysée", 1200, "Bestseller", "minimage2.jpg"],
+            ["Saphira", 1300, "Bestseller", "minimage3.jpg"],
+            ["Marvash", 1400, "Bestseller", "minimage4.jpg"],
+
+            ["afsaneh", 1500, "new", "minimage5.jpg"],
+            ["arezou", 1600, "New", "minimage6.jpg"],
+            ["sitara", 1700, "New", "minimage7.jpg"],
+            ["meher/roshaneh", 1800, "New", "minimage8.jpg"],
+
+            ["mira", 1900, "New", "minimage9.jpg"],
+            ["nooreh", 2000, "New", "minimage10.jpg"],
+            ["shah-e-gul", 2200, "New", "minimage11.jpg"],
+            ["champagne royale", 2300, "New", "minimage12.jpg"],
+
+            ["royal sapphire", 2400, "New", "minimage13.jpg"],
+            ["ruby royale", 2500, "New", "minimage14.jpg"],
+            ["noir royale", 2600, "Bestseller", "minimage15.jpg"],
+            ["jade royale (3)", 2700, "New", "minimage16.jpg"],
+
+            ["necky", 2800, "New", "minimage17.jpg"],
+            ["gul-e-zar", 2900, "New", "minimage18.jpg"],
+            ["Twilight Figaro Chain", 3000, "New", "shopimage1.jpg"],
+            ["Zaiy Signature Necklace", 3100, "Bestseller", "shopimage3.jpg"]
+        ];
+
+        const minimalProducts = necklaceData.map((n, i) => ({
+            id: i + 1,
+            name: n[0],
+            price: n[1],
+            tag: n[2],
+            img: n[3] || `minimal-necklace${i + 1}.jpg`
+        }));
+
+        let cartItems = [];
+        let wishlistItems = [];
+
+        const fmt = (n) => "Rs. " + n.toLocaleString();
+
+        // ===== Drawers =====
+        function openCart() {
+            closeAllDrawers();
+            document.getElementById('drawerOverlay').classList.add('active');
+            document.getElementById('cartDrawer').classList.add('active');
+        }
+
+        function openWishlist() {
+            closeAllDrawers();
+            document.getElementById('drawerOverlay').classList.add('active');
+            document.getElementById('wishlistDrawer').classList.add('active');
+        }
+
+        function closeAllDrawers() {
+            document.getElementById('drawerOverlay').classList.remove('active');
+            document.getElementById('cartDrawer').classList.remove('active');
+            document.getElementById('wishlistDrawer').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllDrawers(); });
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.classList.add('show');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+
+        // ===== Cart / Wishlist UI =====
+        function updateCartUI() {
+            const total = cartItems.reduce((a, i) => a + i.price, 0);
+            document.getElementById('cartBadge').innerText = cartItems.length;
+            document.getElementById('cartTotal').innerText = `Items: ${cartItems.length} | Total: ${fmt(total)}`;
+
+            const cartBody = document.getElementById('cartBody');
+            if (cartItems.length === 0) {
+                cartBody.innerHTML = '<div class="empty-text">Your bag is currently empty.</div>';
+            } else {
+                cartBody.innerHTML = cartItems.map((item, index) => `
+                    <div class="drawer-item">
+                        <div>
+                            <div class="item-title">${item.name}</div>
+                            <div class="item-price">${fmt(item.price)}</div>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function updateWishlistUI() {
+            document.getElementById('wishlistBadge').innerText = wishlistItems.length;
+
+            const body = document.getElementById('wishlistBody');
+            if (wishlistItems.length === 0) {
+                body.innerHTML = '<div class="empty-text">Your wishlist is empty.</div>';
+            } else {
+                body.innerHTML = wishlistItems.map((item) => `
+                    <div class="drawer-item">
+                        <div>
+                            <div class="item-title">${item.name}</div>
+                            <div class="item-price">${fmt(item.price)}</div>
+                        </div>
+                        <button class="remove-item" onclick="toggleWishlistById(${item.id})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function addToBag(id) {
+            const product = minimalProducts.find(p => p.id === id);
+            if (product) {
+                cartItems.push(product);
+                updateCartUI();
+                openCart();
+            }
+        }
+
+        function removeFromCart(index) {
+            cartItems.splice(index, 1);
+            updateCartUI();
+        }
+
+        function checkout() {
+            if (cartItems.length === 0) {
+                showToast("Your bag is empty");
+                return;
+            }
+            alert("Proceeding to checkout. Thank you for shopping with Zaiy-ul-Niyab!");
+            cartItems = [];
+            updateCartUI();
+            closeAllDrawers();
+        }
+
+        function toggleWishlist(button, productId) {
+            const product = minimalProducts.find(p => p.id === productId);
+            const index = wishlistItems.findIndex(p => p.id === productId);
+
+            if (index > -1) {
+                wishlistItems.splice(index, 1);
+            } else if (product) {
+                wishlistItems.push(product);
+                showToast("Added to wishlist");
+            }
+
+            // update only this card's heart (no full re-render, so scroll stays)
+            const active = wishlistItems.some(p => p.id === productId);
+            button.classList.toggle('active', active);
+            button.innerHTML = `<i class="${active ? 'fa-solid' : 'fa-regular'} fa-heart"></i>`;
+            updateWishlistUI();
+        }
+
+        function toggleWishlistById(productId) {
+            const index = wishlistItems.findIndex(p => p.id === productId);
+            if (index > -1) wishlistItems.splice(index, 1);
+            renderMinimal();
+            updateWishlistUI();
+        }
+
+        // ===== Rendering =====
+        function cardHTML(item, i) {
+            const isWishlisted = wishlistItems.some(p => p.id === item.id);
+            return `
+                <div class="product-card" style="animation-delay:${Math.min(i, 8) * 0.06}s">
+                    <div class="img-wrapper">
+                        <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="placeholder-text"><i class="fa-regular fa-gem"></i>${item.name}</div>
+                        ${item.tag ? `<span class="tag">${item.tag}</span>` : ''}
+                        <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(this, ${item.id})">
+                            <i class="${isWishlisted ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                        </button>
+                        <div class="add-to-bag" onclick="addToBag(${item.id})">Add to Bag</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${item.name}</div>
+                        <div class="product-price">${fmt(item.price)}</div>
+                    </div>
+                </div>`;
+        }
+
+        function renderMinimal() {
+            const grid = document.getElementById('collections');
+            grid.innerHTML = `<div class="minimal-grid">${minimalProducts.map(cardHTML).join('')}</div>`;
+        }
+
+        document.addEventListener('DOMContentLoaded', renderMinimal);
+    </script>
+</body>
+</html>
