@@ -1,0 +1,896 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaiy-ul-Niyab | Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+--bg:#f5f6f8;--white:#fff;--text:#202938;--muted:#748094;
+--border:#e3e7ed;--blue:#2563eb;--blue-light:#eff4ff;
+--green:#168653;--red:#c93636;--radius:10px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.blue{color:var(--blue)}
+.btn{border:1px solid transparent;border-radius:7px;padding:10px 14px;font-weight:600;font-size:13px}
+.btn-primary{background:var(--blue);color:white}
+.btn-light{background:white;color:#344054;border-color:var(--border)}
+.btn-danger{background:#fff0f0;color:var(--red);border-color:#f3d1d1}
+.btn-small{padding:7px 9px;font-size:12px}
+.btn-block{width:100%}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:600;color:#596579;margin-bottom:7px}
+.field input,.field select,.field textarea,.search-input{
+width:100%;background:white;color:var(--text);border:1px solid var(--border);
+border-radius:7px;padding:11px 12px;outline:none
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+
+/* LOGIN */
+.auth-screen{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:white}
+.auth-art{padding:60px;display:flex;flex-direction:column;justify-content:space-between;background:#f0f3f8}
+.brand{font-size:23px;font-weight:700;letter-spacing:.5px;color:var(--blue)}
+.brand small{display:block;font-size:10px;letter-spacing:3px;color:#7b8494;margin-top:5px}
+.art-title{font-size:clamp(34px,4.5vw,58px);line-height:1.15;font-weight:700;max-width:520px}
+.art-title em{font-style:normal;color:var(--blue)}
+.art-copy{color:#687386;line-height:1.8;margin-top:18px;max-width:430px}
+.art-bottom{font-size:12px;color:#8992a1}
+.auth-side{display:grid;place-items:center;padding:28px}
+.auth-card{width:100%;max-width:400px}
+.auth-card h2{font-size:30px;margin-bottom:8px}
+.auth-card>p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:25px}
+.auth-link{color:var(--blue);font-size:12px;cursor:pointer;text-align:center;margin-top:18px}
+.auth-note{font-size:11px;color:var(--muted);margin-top:18px;text-align:center;line-height:1.7}
+
+/* DASHBOARD */
+.app{min-height:100vh}
+.sidebar{
+position:fixed;inset:0 auto 0 0;width:245px;background:white;
+border-right:1px solid var(--border);padding:25px 16px;
+display:flex;flex-direction:column;z-index:10
+}
+.sidebar .brand{padding:0 10px 27px}
+.nav-label{font-size:10px;color:#9aa3b2;text-transform:uppercase;letter-spacing:1.5px;padding:12px 10px}
+.nav-btn{
+display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;
+border:0;background:transparent;color:#596579;text-align:left;
+border-radius:7px;margin-bottom:4px;font-size:13px
+}
+.nav-btn i{width:18px;text-align:center}
+.nav-btn:hover,.nav-btn.active{background:var(--blue-light);color:var(--blue)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:15px}
+.admin-mini{display:flex;align-items:center;gap:10px;padding:10px}
+.avatar{
+height:36px;width:36px;flex:0 0 36px;border-radius:50%;
+display:grid;place-items:center;background:#eaf0ff;color:var(--blue);font-weight:700
+}
+.admin-mini strong{display:block;font-size:12px}
+.admin-mini small{color:var(--muted);font-size:11px}
+.main{margin-left:245px;min-height:100vh}
+.topbar{
+height:70px;border-bottom:1px solid var(--border);display:flex;
+align-items:center;justify-content:space-between;padding:0 30px;
+gap:16px;position:sticky;top:0;background:#ffffffed;
+backdrop-filter:blur(10px);z-index:5
+}
+.page-title{font-size:19px;font-weight:700}
+.top-right{display:flex;align-items:center;gap:12px}
+.search-input{width:min(250px,30vw);font-size:12px;padding:10px 12px}
+.content{padding:28px 30px;max-width:1450px;margin:auto}
+.page-head{
+display:flex;justify-content:space-between;align-items:center;
+gap:15px;margin-bottom:22px;flex-wrap:wrap
+}
+.page-head h2{font-size:24px}
+.page-head p{color:var(--muted);font-size:12px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat,.panel{background:white;border:1px solid var(--border);border-radius:var(--radius);min-width:0}
+.stat{padding:18px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+.stat-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:8px;background:var(--blue-light);color:var(--blue)}
+.stat h3{font-size:25px;margin-top:15px;font-weight:700}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.panel{padding:19px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.panel-head h3{font-size:14px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:600;padding:11px;border-bottom:1px solid var(--border)}
+td{padding:12px 11px;border-bottom:1px solid #edf0f3;font-size:12px}
+tbody tr:last-child td{border-bottom:0}
+.product-cell{display:flex;align-items:center;gap:10px}
+.product-thumb{height:40px;width:40px;flex:0 0 40px;border-radius:7px;background:#f0f2f6;object-fit:cover;display:grid;place-items:center;color:var(--blue)}
+.product-cell strong{display:block;font-size:12px}
+.product-cell small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.pill{display:inline-block;border-radius:20px;padding:5px 8px;background:#f0f2f5;color:#596579;font-size:10px}
+.pill.green{background:#e4f6ec;color:#168653}
+.pill.gold-pill{background:#fff5dc;color:#946200}
+.pill.red{background:#ffebeb;color:#bf3434}
+.actions{display:flex;gap:5px}
+.icon-btn{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:white;color:var(--blue);font-size:11px}
+.icon-btn.delete{color:var(--red)}
+.empty{text-align:center;padding:35px 12px;color:var(--muted);font-size:12px}
+.empty i{font-size:23px;display:block;margin-bottom:10px;color:#aab2bf}
+.bar-row{margin-bottom:18px}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}
+.bar-track{height:7px;background:#edf0f4;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;background:var(--blue);border-radius:20px}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;background:#10182880;backdrop-filter:blur(3px);display:grid;place-items:center;padding:18px;z-index:30}
+.modal{width:100%;max-width:540px;max-height:90vh;overflow:auto;background:white;border:1px solid var(--border);border-radius:12px;padding:23px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.modal-head h3{font-size:21px}
+.close-btn{border:0;background:transparent;color:#667085;font-size:23px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.form-grid .full{grid-column:1/-1}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
+.mobile-toggle{display:none}
+.toast-area{position:fixed;right:18px;bottom:18px;z-index:60;display:grid;gap:8px}
+.toast{padding:12px 16px;border:1px solid var(--border);background:white;border-radius:8px;box-shadow:0 5px 20px #00000012;font-size:12px;max-width:320px}
+.toast.success{border-color:#a8dfc1}
+.toast.error{border-color:#efb0b0}
+
+@media(max-width:1100px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboard-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+.auth-screen{grid-template-columns:1fr}
+.auth-art{display:none}
+.auth-side{min-height:100vh}
+.sidebar{transform:translateX(-100%);transition:.22s;box-shadow:8px 0 25px #0000000d}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0}
+.topbar{height:64px;padding:0 14px}
+.content{padding:20px 14px}
+.mobile-toggle{display:inline-block;background:transparent;color:var(--blue);border:0;font-size:19px}
+.topbar .search-input{width:140px}
+.page-title{font-size:17px}
+.stats{gap:9px}
+.stat{padding:14px}
+.stat h3{font-size:22px}
+.panel{padding:13px}
+.page-head h2{font-size:21px}
+}
+@media(max-width:420px){
+.stats{grid-template-columns:1fr}
+.topbar .search-input{width:110px}
+.form-grid{grid-template-columns:1fr}
+.form-grid .full{grid-column:auto}
+.top-right{gap:7px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section id="authScreen" class="auth-screen">
+<div class="auth-art">
+<div class="brand">ZAIY-UL-NIYAB<small>JEWELLERY ADMIN</small></div>
+<div>
+<div class="art-title">Manage your store <em>with ease.</em></div>
+<p class="art-copy">A simple workspace to manage products, orders, customers and inventory.</p>
+</div>
+<div class="art-bottom">© 2026 Zaiy-ul-Niyab · Admin Dashboard</div>
+</div>
+
+<div class="auth-side">
+<div class="auth-card" id="loginCard">
+<p class="blue" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Welcome back</p>
+<h2>Admin Login</h2>
+<p>Sign in to access your store dashboard.</p>
+<form id="loginForm">
+<div class="field">
+<label>Username</label>
+<input id="adminUser" autocomplete="username" placeholder="Enter username" required>
+</div>
+<div class="field">
+<label>Password</label>
+<input id="adminPass" type="password" autocomplete="current-password" placeholder="Enter password" required>
+</div>
+<button class="btn btn-primary btn-block" type="submit">Login <i class="fa-solid fa-arrow-right"></i></button>
+</form>
+<div class="auth-link" id="forgotLink">Forgot password? Reset access</div>
+<div class="auth-note">Default login: <b>admin</b> / <b>admin123</b><br>Local demo authentication only.</div>
+</div>
+
+<div class="auth-card hidden" id="recoveryCard">
+<p class="blue" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Account recovery</p>
+<h2>Reset Access</h2>
+<p>Confirm your recovery key and choose a new password.</p>
+<form id="recoveryForm">
+<div class="field"><label>Recovery key</label><input id="recoveryKey" type="password" placeholder="Enter recovery key" required></div>
+<div class="field"><label>New password</label><input id="newPass" type="password" minlength="8" placeholder="At least 8 characters" required></div>
+<div class="field"><label>Confirm new password</label><input id="confirmPass" type="password" minlength="8" placeholder="Repeat password" required></div>
+<button class="btn btn-primary btn-block" type="submit">Update Password</button>
+</form>
+<div class="auth-link" id="backLogin">← Back to login</div>
+<div class="auth-note">Demo recovery key: <b>ZAIYA-RESET</b></div>
+</div>
+</div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="app" class="app hidden">
+<aside class="sidebar" id="sidebar">
+<div class="brand">ZAIY-UL-NIYAB<small>ADMIN PANEL</small></div>
+<div class="nav-label">Main menu</div>
+<button class="nav-btn active" data-page="overview"><i class="fa-solid fa-chart-pie"></i> Overview</button>
+<button class="nav-btn" data-page="products"><i class="fa-solid fa-gem"></i> Products</button>
+<button class="nav-btn" data-page="orders"><i class="fa-solid fa-bag-shopping"></i> Orders</button>
+<button class="nav-btn" data-page="customers"><i class="fa-solid fa-users"></i> Customers</button>
+<button class="nav-btn" data-page="stock"><i class="fa-solid fa-boxes-stacked"></i> Stock Control</button>
+<button class="nav-btn" data-page="reports"><i class="fa-solid fa-chart-column"></i> Reports</button>
+<div class="nav-label">Account</div>
+<button class="nav-btn" data-page="settings"><i class="fa-solid fa-gear"></i> Settings</button>
+
+<div class="sidebar-bottom">
+<div class="admin-mini">
+<div class="avatar">A</div>
+<div><strong id="sideUser">Administrator</strong><small>Store owner</small></div>
+</div>
+<button type="button" class="nav-btn" id="logoutBtn">
+<i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out
+</button>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+<div class="page-title" id="topTitle">Overview</div>
+</div>
+<div class="top-right">
+<input class="search-input" id="globalSearch" placeholder="Search this page...">
+<div class="avatar">A</div>
+</div>
+</header>
+<div class="content" id="pageContent"></div>
+</main>
+</section>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-backdrop hidden" id="productModal">
+<div class="modal">
+<div class="modal-head">
+<h3 id="productModalTitle">Add Product</h3>
+<button class="close-btn" id="closeProductModal">×</button>
+</div>
+<form id="productForm">
+<input type="hidden" id="editProductId">
+<div class="form-grid">
+<div class="field full"><label>Product name *</label><input id="prodName" required placeholder="e.g. Maharani Jhumka"></div>
+<div class="field"><label>Price (PKR) *</label><input id="prodPrice" type="number" min="0" required></div>
+<div class="field"><label>Stock quantity</label><input id="prodStock" type="number" min="0" value="0" required></div>
+<div class="field"><label>Category</label>
+<select id="prodCategory">
+<option>Jewellery</option><option>Rings</option><option>Earrings</option>
+<option>Necklaces</option><option>Bangles</option><option>Bridal</option><option>Other</option>
+</select>
+</div>
+<div class="field"><label>Material</label><input id="prodMaterial" placeholder="Gold plated"></div>
+<div class="field full"><label>Image URL</label><input id="prodImage" type="url" placeholder="https://example.com/image.jpg"></div>
+<div class="field full"><label>Description</label><textarea id="prodDescription" rows="3"></textarea></div>
+</div>
+<div class="modal-actions">
+<button type="button" class="btn btn-light" id="cancelProduct">Cancel</button>
+<button class="btn btn-primary" type="submit">Save Product</button>
+</div>
+</form>
+</div>
+</div>
+
+<div class="toast-area" id="toastArea"></div>
+
+<script>
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const read = (key, fallback) => {
+try {
+const value = JSON.parse(localStorage.getItem(key));
+return value ?? fallback;
+} catch {
+return fallback;
+}
+};
+
+const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+let credentials = read("adminAuth", {user:"admin",pass:"admin123"});
+let products = read("app_products", []);
+let orders = read("app_orders", []);
+let currentPage = "overview";
+
+function toast(message,type="success"){
+const el=document.createElement("div");
+el.className="toast "+type;
+el.textContent=message;
+$("toastArea").appendChild(el);
+setTimeout(()=>el.remove(),3500);
+}
+
+function money(amount){
+return "Rs. "+(Number(amount)||0).toLocaleString("en-PK");
+}
+
+function safe(value){
+return String(value??"").replace(/[&<>"']/g,ch=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[ch]);
+}
+
+function getOrderTotal(order){
+if(order.total!=null)return Number(order.total)||0;
+if(order.amount!=null)return Number(order.amount)||0;
+if(order.price!=null)return Number(order.price)||0;
+if(Array.isArray(order.items)){
+return order.items.reduce((sum,item)=>
+sum+(Number(item.price)||0)*(Number(item.qty??item.quantity)||1),0);
+}
+return 0;
+}
+
+function orderStatus(order){
+return String(order.status||"Pending");
+}
+
+function persistProducts(){
+write("app_products",products);
+renderPage();
+}
+
+function persistOrders(){
+write("app_orders",orders);
+renderPage();
+}
+
+/* LOAD REAL ORDERS FROM THE EXPRESS BACKEND */
+let apiOrdersLoaded = false;
+async function loadBackendOrders(){
+try{
+const response = await fetch("http://localhost:5000/api/orders", {cache:"no-store"});
+if(!response.ok) throw new Error("Orders API returned "+response.status);
+const data = await response.json();
+if(!Array.isArray(data)) throw new Error("Invalid orders response");
+orders = data;
+write("app_orders", orders);
+apiOrdersLoaded = true;
+renderPage();
+}catch(error){
+console.warn("Could not load backend orders:", error);
+toast("Backend orders load nahi huay. Check karein npm run dev chal raha ho.", "error");
+}
+}
+
+/* LOGIN */
+$("loginForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+credentials=read("adminAuth",{user:"admin",pass:"admin123"});
+
+if(
+$("adminUser").value.trim()===credentials.user &&
+$("adminPass").value===credentials.pass
+){
+sessionStorage.setItem("adminLoggedIn","1");
+$("sideUser").textContent=credentials.user;
+$("authScreen").classList.add("hidden");
+$("app").classList.remove("hidden");
+renderPage();
+loadBackendOrders();
+toast("Welcome back, "+credentials.user+"!");
+}else{
+toast("Username ya password ghalat hai.","error");
+}
+});
+
+/* FORGOT PASSWORD */
+$("forgotLink").addEventListener("click",()=>{
+$("loginCard").classList.add("hidden");
+$("recoveryCard").classList.remove("hidden");
+});
+
+$("backLogin").addEventListener("click",()=>{
+$("recoveryCard").classList.add("hidden");
+$("loginCard").classList.remove("hidden");
+});
+
+$("recoveryForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+if($("recoveryKey").value!=="ZAIYA-RESET"){
+return toast("Recovery key match nahi hui.","error");
+}
+
+if($("newPass").value.length<8){
+return toast("Password kam az kam 8 characters ka rakho.","error");
+}
+
+if($("newPass").value!==$("confirmPass").value){
+return toast("Dono passwords match nahi karte.","error");
+}
+
+credentials={
+...read("adminAuth",{user:"admin"}),
+pass:$("newPass").value
+};
+
+write("adminAuth",credentials);
+$("recoveryForm").reset();
+$("recoveryCard").classList.add("hidden");
+$("loginCard").classList.remove("hidden");
+toast("Password update ho gaya. Ab login karo.");
+});
+
+/* SIGN OUT: HOME PAGE PAR REDIRECT */
+function logout(){
+sessionStorage.removeItem("adminLoggedIn");
+window.location.href="home.html";
+}
+
+$("logoutBtn").addEventListener("click",logout);
+
+/* NAVIGATION */
+document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+currentPage=btn.dataset.page;
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
+b.classList.toggle("active",b===btn);
+});
+
+$("sidebar").classList.remove("open");
+$("globalSearch").value="";
+renderPage();
+});
+});
+
+$("mobileToggle").addEventListener("click",()=>{
+$("sidebar").classList.toggle("open");
+});
+
+$("globalSearch").addEventListener("input",()=>{
+const query=$("globalSearch").value.toLowerCase().trim();
+
+document.querySelectorAll("#pageContent tbody tr").forEach(row=>{
+row.style.display=row.textContent.toLowerCase().includes(query)?"":"none";
+});
+});
+
+/* PRODUCT MODAL */
+function openProductModal(product=null){
+$("productForm").reset();
+$("editProductId").value=product?product.id:"";
+$("productModalTitle").textContent=product?"Edit Product":"Add Product";
+
+$("prodName").value=product?.name||"";
+$("prodPrice").value=product?.price??"";
+$("prodStock").value=product?.stock??product?.quantity??0;
+$("prodCategory").value=product?.category||"Jewellery";
+$("prodMaterial").value=product?.material||"";
+$("prodImage").value=product?.image||product?.img||"";
+$("prodDescription").value=product?.description||"";
+
+$("productModal").classList.remove("hidden");
+}
+
+function closeProductModal(){
+$("productModal").classList.add("hidden");
+}
+
+$("closeProductModal").addEventListener("click",closeProductModal);
+$("cancelProduct").addEventListener("click",closeProductModal);
+
+$("productModal").addEventListener("click",e=>{
+if(e.target===$("productModal"))closeProductModal();
+});
+
+/* ADD / EDIT PRODUCT */
+$("productForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+const id=$("editProductId").value;
+const previous=products.find(p=>String(p.id)===String(id));
+const stock=Number($("prodStock").value);
+
+const product={
+...(previous||{}),
+id:previous?previous.id:Date.now(),
+name:$("prodName").value.trim(),
+price:Number($("prodPrice").value),
+stock,
+quantity:stock,
+category:$("prodCategory").value,
+material:$("prodMaterial").value.trim(),
+image:$("prodImage").value.trim()||previous?.image||previous?.img||"",
+description:$("prodDescription").value.trim()
+};
+
+if(previous){
+products=products.map(p=>String(p.id)===String(id)?product:p);
+toast("Product update ho gaya.");
+}else{
+products.unshift(product);
+toast("Naya product add ho gaya.");
+}
+
+persistProducts();
+closeProductModal();
+});
+
+/* DELETE PRODUCT */
+function deleteProduct(id){
+if(!confirm("Kya tum ye product delete karna chahte ho?"))return;
+
+products=products.filter(p=>String(p.id)!==String(id));
+persistProducts();
+toast("Product delete ho gaya.");
+}
+
+/* UPDATE ORDER STATUS */
+async function changeOrderStatus(id,status){
+try{
+const response=await fetch("http://localhost:5000/api/orders/"+encodeURIComponent(id),{
+method:"PATCH",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({status})
+});
+const result=await response.json();
+if(!response.ok) throw new Error(result.error||"Status update failed");
+orders=orders.map(o=>String(o.id??o.orderId)===String(id)?{...o,status}:o);
+write("app_orders",orders);
+renderPage();
+toast("Order status update ho gaya.");
+}catch(error){
+toast("Order status save nahi hua: "+error.message,"error");
+loadBackendOrders();
+}
+}
+
+/* PRODUCT TABLE */
+function productTable(list){
+if(!list.length){
+return `<div class="empty"><i class="fa-solid fa-gem"></i>No products yet. Click Add Product to begin.</div>`;
+}
+
+return `
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Product</th><th>Price</th><th>Stock</th><th>Category</th><th>Actions</th></tr>
+</thead>
+<tbody>
+${list.map(p=>`
+<tr>
+<td>
+<div class="product-cell">
+${p.image||p.img
+?`<img class="product-thumb" src="${safe(p.image||p.img)}" alt="" onerror="this.style.display='none'">`
+:`<div class="product-thumb"><i class="fa-solid fa-gem"></i></div>`}
+<div>
+<strong>${safe(p.name||"Unnamed product")}</strong>
+<small>${safe(p.material||"Jewellery")}</small>
+</div>
+</div>
+</td>
+<td>${money(p.price)}</td>
+<td><span class="pill ${(Number(p.stock??p.quantity)||0)<=5?"red":"green"}">${Number(p.stock??p.quantity)||0} units</span></td>
+<td>${safe(p.category||"Jewellery")}</td>
+<td>
+<div class="actions">
+<button class="icon-btn" data-edit="${safe(p.id)}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+<button class="icon-btn delete" data-delete="${safe(p.id)}" title="Delete"><i class="fa-solid fa-trash"></i></button>
+</div>
+</td>
+</tr>
+`).join("")}
+</tbody>
+</table>
+</div>`;
+}
+
+/* ORDERS TABLE */
+function ordersTable(list){
+if(!list.length){
+return `<div class="empty"><i class="fa-solid fa-bag-shopping"></i>No orders found in the backend yet. Place a test order from the website checkout.</div>`;
+}
+
+return `
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Update</th></tr>
+</thead>
+<tbody>
+${list.map((o,i)=>{
+const id=o.id??o.orderId??i;
+const name=o.customerName||o.name||o.customer?.name||o.customer||"Customer";
+const status=orderStatus(o);
+const cls=status.toLowerCase().includes("complete")||status.toLowerCase().includes("deliver")
+?"green":status.toLowerCase().includes("cancel")?"red":"gold-pill";
+
+return `
+<tr>
+<td>#${safe(id)}</td>
+<td>${safe(name)}</td>
+<td>${money(getOrderTotal(o))}</td>
+<td><span class="pill ${cls}">${safe(status)}</span></td>
+<td>
+<select class="search-input status-select" data-status="${safe(id)}" style="width:135px;padding:7px">
+${["Pending","Processing","Completed","Delivered","Cancelled"].map(s=>
+`<option ${s===status?"selected":""}>${s}</option>`
+).join("")}
+</select>
+</td>
+</tr>`;
+}).join("")}
+</tbody>
+</table>
+</div>`;
+}
+
+/* OVERVIEW */
+function overview(){
+const revenue=orders
+.filter(o=>["completed","delivered"].includes(orderStatus(o).toLowerCase()))
+.reduce((s,o)=>s+getOrderTotal(o),0);
+
+const pending=orders.filter(o=>
+["pending","processing"].includes(orderStatus(o).toLowerCase())
+).length;
+
+const customers=new Set(
+orders.map(o=>o.customerEmail||o.email||o.customer?.email).filter(Boolean)
+).size;
+
+const lowStock=products.filter(p=>Number(p.stock??p.quantity??0)<=5);
+
+return `
+<div class="page-head">
+<div><h2>Welcome back, Admin</h2><p>Here is your store summary.</p></div>
+<button class="btn btn-primary" data-action="add-product"><i class="fa-solid fa-plus"></i> Add Product</button>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-top">Total Products <span class="stat-icon"><i class="fa-solid fa-gem"></i></span></div><h3>${products.length}</h3><small>Products in catalogue</small></div>
+<div class="stat"><div class="stat-top">Total Orders <span class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></span></div><h3>${orders.length}</h3><small>${pending} pending or processing</small></div>
+<div class="stat"><div class="stat-top">Completed Revenue <span class="stat-icon"><i class="fa-solid fa-wallet"></i></span></div><h3 style="font-size:22px">${money(revenue)}</h3><small>Completed/delivered orders</small></div>
+<div class="stat"><div class="stat-top">Customers <span class="stat-icon"><i class="fa-solid fa-users"></i></span></div><h3>${customers}</h3><small>Unique customer emails</small></div>
+</div>
+
+<div class="dashboard-grid">
+<div class="panel">
+<div class="panel-head"><h3>Recent Orders</h3><button class="btn btn-light btn-small" data-go="orders">View all</button></div>
+${ordersTable(orders.slice(0,5))}
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>Inventory Overview</h3><button class="btn btn-light btn-small" data-go="stock">Manage</button></div>
+<div class="bar-row">
+<div class="bar-label"><span>Total products</span><b>${products.length}</b></div>
+<div class="bar-track"><div class="bar-fill" style="width:${products.length?100:0}%"></div></div>
+</div>
+<div class="bar-row">
+<div class="bar-label"><span>Low stock items</span><b>${lowStock.length}</b></div>
+<div class="bar-track"><div class="bar-fill" style="width:${products.length?Math.min(100,lowStock.length/products.length*100):0}%"></div></div>
+</div>
+<p class="muted" style="font-size:11px;line-height:1.8;margin-top:20px">Low stock means 5 or fewer units.</p>
+</div>
+</div>`;
+}
+
+/* CUSTOMERS */
+function customersPage(){
+const map=new Map();
+
+orders.forEach(o=>{
+const email=o.customerEmail||o.email||o.customer?.email||"";
+const name=o.customerName||o.name||o.customer?.name||"Customer";
+const key=email||name;
+
+if(!map.has(key))map.set(key,{name,email,count:0,total:0});
+
+const c=map.get(key);
+c.count++;
+c.total+=getOrderTotal(o);
+});
+
+const rows=[...map.values()];
+
+if(!rows.length){
+return `
+<div class="page-head"><div><h2>Customers</h2><p>Customer records from orders.</p></div></div>
+<div class="panel"><div class="empty"><i class="fa-solid fa-users"></i>No customer records found yet.</div></div>`;
+}
+
+return `
+<div class="page-head"><div><h2>Customers</h2><p>Customers identified from recorded orders.</p></div></div>
+<div class="panel"><div class="table-wrap">
+<table>
+<thead><tr><th>Name</th><th>Email</th><th>Orders</th><th>Order value</th></tr></thead>
+<tbody>
+${rows.map(c=>`
+<tr><td>${safe(c.name)}</td><td>${safe(c.email||"Not provided")}</td><td>${c.count}</td><td>${money(c.total)}</td></tr>
+`).join("")}
+</tbody>
+</table>
+</div></div>`;
+}
+
+/* STOCK */
+function stockPage(){
+const list=[...products].sort((a,b)=>
+(Number(a.stock??a.quantity)||0)-(Number(b.stock??b.quantity)||0)
+);
+
+return `
+<div class="page-head">
+<div><h2>Stock Control</h2><p>Monitor stock levels and edit quantities in product details.</p></div>
+<button class="btn btn-primary" data-go="products">Manage Products</button>
+</div>
+<div class="panel">${productTable(list)}</div>`;
+}
+
+/* REPORTS */
+function reportsPage(){
+const complete=orders.filter(o=>
+["completed","delivered"].includes(orderStatus(o).toLowerCase())
+);
+
+const revenue=complete.reduce((s,o)=>s+getOrderTotal(o),0);
+const average=complete.length?revenue/complete.length:0;
+
+return `
+<div class="page-head"><div><h2>Reports & Analytics</h2><p>Summary calculated from saved order data.</p></div></div>
+
+<div class="stats">
+<div class="stat"><div class="stat-top">Completed revenue</div><h3 style="font-size:21px">${money(revenue)}</h3></div>
+<div class="stat"><div class="stat-top">Completed orders</div><h3>${complete.length}</h3></div>
+<div class="stat"><div class="stat-top">Average order</div><h3 style="font-size:21px">${money(average)}</h3></div>
+<div class="stat"><div class="stat-top">Products</div><h3>${products.length}</h3></div>
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>Order status breakdown</h3></div>
+${["Pending","Processing","Completed","Delivered","Cancelled"].map(s=>{
+const n=orders.filter(o=>orderStatus(o).toLowerCase()===s.toLowerCase()).length;
+return `
+<div class="bar-row">
+<div class="bar-label"><span>${s}</span><b>${n}</b></div>
+<div class="bar-track"><div class="bar-fill" style="width:${orders.length?n/orders.length*100:0}%"></div></div>
+</div>`;
+}).join("")}
+</div>`;
+}
+
+/* SETTINGS */
+function settingsPage(){
+return `
+<div class="page-head"><div><h2>Settings</h2><p>Manage your local admin account.</p></div></div>
+<div class="panel" style="max-width:600px">
+<div class="panel-head"><h3>Admin account</h3></div>
+<div class="field"><label>Username</label><input value="${safe(credentials.user)}" disabled></div>
+<p class="muted" style="font-size:12px;line-height:1.8;margin-bottom:18px">To reset your password, sign out and use Forgot password on the login screen with your recovery key.</p>
+<button class="btn btn-light" data-action="logout">Sign out</button>
+</div>`;
+}
+
+/* RENDER PAGE */
+function renderPage(){
+products=read("app_products",products);
+orders=read("app_orders",orders);
+
+const titles={
+overview:"Overview",
+products:"Manage Products",
+orders:"Order History",
+customers:"Customers",
+stock:"Stock Control",
+reports:"Reports",
+settings:"Settings"
+};
+
+$("topTitle").textContent=titles[currentPage]||"Dashboard";
+
+const pages={
+overview,
+products:()=>`
+<div class="page-head">
+<div><h2>Manage Products</h2><p>Add, edit and remove products from your catalogue.</p></div>
+<button class="btn btn-primary" data-action="add-product"><i class="fa-solid fa-plus"></i> Add Product</button>
+</div>
+<div class="panel">${productTable(products)}</div>`,
+orders:()=>`
+<div class="page-head">
+<div><h2>Order History</h2><p>Review orders and update their status.</p></div>
+<span class="pill">${orders.length} orders</span>
+</div>
+<div class="panel">${ordersTable(orders)}</div>`,
+customers:customersPage,
+stock:stockPage,
+reports:reportsPage,
+settings:settingsPage
+};
+
+$("pageContent").innerHTML=(pages[currentPage]||overview)();
+
+$("pageContent").querySelectorAll("[data-action='add-product']").forEach(b=>{
+b.addEventListener("click",()=>openProductModal());
+});
+
+$("pageContent").querySelectorAll("[data-action='logout']").forEach(b=>{
+b.addEventListener("click",logout);
+});
+
+$("pageContent").querySelectorAll("[data-go]").forEach(b=>{
+b.addEventListener("click",()=>{
+currentPage=b.dataset.go;
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(n=>{
+n.classList.toggle("active",n.dataset.page===currentPage);
+});
+
+renderPage();
+});
+});
+
+$("pageContent").querySelectorAll("[data-edit]").forEach(b=>{
+b.addEventListener("click",()=>{
+const p=products.find(p=>String(p.id)===b.dataset.edit);
+if(p)openProductModal(p);
+});
+});
+
+$("pageContent").querySelectorAll("[data-delete]").forEach(b=>{
+b.addEventListener("click",()=>deleteProduct(b.dataset.delete));
+});
+
+$("pageContent").querySelectorAll("[data-status]").forEach(s=>{
+s.addEventListener("change",()=>changeOrderStatus(s.dataset.status,s.value));
+});
+
+const query=$("globalSearch").value.toLowerCase().trim();
+
+if(query){
+$("pageContent").querySelectorAll("tbody tr").forEach(row=>{
+row.style.display=row.textContent.toLowerCase().includes(query)?"":"none";
+});
+}
+}
+
+/* REFRESH IF STOREFRONT CHANGES */
+window.addEventListener("storage",e=>{
+if(e.key==="app_products"||e.key==="app_orders"){
+renderPage();
+}
+});
+
+/* RESTORE LOGIN FOR CURRENT TAB */
+if(sessionStorage.getItem("adminLoggedIn")==="1"){
+$("authScreen").classList.add("hidden");
+$("app").classList.remove("hidden");
+$("sideUser").textContent=credentials.user;
+renderPage();
+loadBackendOrders();
+}
+
+})();
+</script>
+</body>
+</html>

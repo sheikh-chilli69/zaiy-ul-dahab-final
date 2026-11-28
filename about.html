@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Zaiy-ul-Niyab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f7f4f0;
+            --card-bg: #e6dfd5;
+            --plum-dark: #3b1b28;
+            --plum-accent: #6d2c46;
+            --text-main: #2c2523;
+            --text-muted: #736b66;
+            --border-color: #d8cfc4;
+            --gold-accent: #c2a15f;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: var(--font-body); line-height: 1.8; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Header / Nav */
+        header { position: sticky; top: 0; z-index: 1000; background-color: var(--plum-dark); border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; }
+        .logo { font-family: var(--font-heading); font-size: 30px; letter-spacing: 7px; font-weight: 600; color: #f5efe6; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 500; color: #e9e2d8; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold-accent); }
+
+        /* Hero Banner */
+        .about-hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .about-hero .subtitle { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+        .about-hero h1 { font-family: var(--font-heading); font-size: 52px; font-weight: 400; color: var(--plum-dark); }
+
+        /* Content Sections */
+        .content-container { max-width: 1000px; margin: 60px auto; padding: 0 30px; }
+
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 80px; }
+        .story-text h2 { font-family: var(--font-heading); font-size: 36px; margin-bottom: 20px; color: var(--plum-dark); }
+        .story-text p { font-size: 13px; color: var(--text-muted); margin-bottom: 15px; font-weight: 300; }
+
+        .story-image-box {
+            width: 100%; height: 350px; overflow: hidden; box-shadow: 0 20px 40px rgba(59,27,40,0.12);
+        }
+        .story-image-box svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; text-align: center; }
+        .value-card { background: #fff; padding: 35px 25px; border: 1px solid var(--border-color); transition: box-shadow 0.3s, transform 0.3s; }
+        .value-card:hover { box-shadow: 0 14px 30px rgba(59,27,40,0.10); transform: translateY(-4px); }
+        .value-card i { font-size: 24px; color: var(--gold-accent); margin-bottom: 15px; }
+        .value-card h3 { font-family: var(--font-heading); font-size: 22px; margin-bottom: 10px; color: var(--plum-dark); }
+        .value-card p { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+
+        /* Footer */
+        footer { background-color: var(--plum-dark); color: #c5bbb1; text-align: center; padding: 30px 20px; font-size: 11px; letter-spacing: 1px; margin-top: 80px; }
+
+        @media (max-width: 768px) {
+            .story-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .values-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Zaiy-ul-Dahab</a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <div class="subtitle">Our Story & Vision</div>
+        <h1>Elegance Reimagined</h1>
+    </section>
+
+    <div class="content-container">
+        <div class="story-grid">
+            <div class="story-text">
+                <h2>The Art of Fine Jewellery</h2>
+                <p>Founded with a passion for timeless elegance, Zaiy-ul-Niyab was created to bring handcrafted, sophisticated jewellery to the modern muse.</p>
+                <p>We believe that every piece of jewellery carries a unique memory. Whether celebrating a major milestone or adding a touch of grace to your everyday look, our designs are crafted with precision and dedication.</p>
+            </div>
+            <div class="story-image-box">
+                <!-- Original illustration for now. Swap for a real photo (<img src="your-photo.jpg">) whenever you have one -->
+                <svg viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="tableGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#e2d8c9"/>
+                      <stop offset="100%" stop-color="#cfc2ab"/>
+                    </linearGradient>
+                    <linearGradient id="clothGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#5c2740"/>
+                      <stop offset="100%" stop-color="#3b1b28"/>
+                    </linearGradient>
+                    <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ecd7a4"/>
+                      <stop offset="50%" stop-color="#c2a15f"/>
+                      <stop offset="100%" stop-color="#96773f"/>
+                    </linearGradient>
+                  </defs>
+
+                  <rect x="0" y="0" width="700" height="600" fill="url(#tableGrad)"/>
+
+                  <path d="M0,0 L300,0 C280,120 260,260 180,340 C120,400 40,420 0,410 Z" fill="url(#clothGrad)"/>
+                  <path d="M0,0 L300,0 C280,120 265,240 210,320" stroke="#6d2c46" stroke-width="2" fill="none" opacity="0.4"/>
+
+                  <g transform="translate(370,60) rotate(4)">
+                    <rect x="0" y="0" width="230" height="300" fill="#faf7f0" stroke="#d8cfc4" stroke-width="1.5"/>
+                    <text x="115" y="45" font-family="Cormorant Garamond, serif" font-size="22" letter-spacing="3" fill="#3b1b28" text-anchor="middle">ZAIY-UL-NIYAB</text>
+                    <line x1="35" y1="60" x2="195" y2="60" stroke="#c2a15f" stroke-width="1"/>
+                    <circle cx="115" cy="145" r="46" fill="none" stroke="#736b66" stroke-width="1.4"/>
+                    <circle cx="115" cy="145" r="34" fill="none" stroke="#736b66" stroke-width="1"/>
+                    <path d="M95,110 l20,-16 20,16" stroke="#736b66" stroke-width="1" fill="none"/>
+                    <line x1="40" y1="220" x2="190" y2="220" stroke="#d8cfc4" stroke-width="1"/>
+                    <line x1="40" y1="240" x2="160" y2="240" stroke="#d8cfc4" stroke-width="1"/>
+                    <line x1="40" y1="260" x2="175" y2="260" stroke="#d8cfc4" stroke-width="1"/>
+                  </g>
+
+                  <g transform="translate(360,330) rotate(35)">
+                    <rect x="0" y="0" width="120" height="9" rx="2" fill="#8a8066"/>
+                    <polygon points="120,0 132,4.5 120,9" fill="#e9e2d0"/>
+                    <rect x="0" y="0" width="14" height="9" fill="#c2a15f"/>
+                  </g>
+
+                  <ellipse cx="185" cy="420" rx="120" ry="46" fill="#2e1420"/>
+                  <ellipse cx="185" cy="412" rx="120" ry="46" fill="url(#clothGrad)"/>
+                  <ellipse cx="185" cy="412" rx="90" ry="32" fill="#48202f" opacity="0.7"/>
+
+                  <g transform="translate(150,405)">
+                    <circle r="16" fill="none" stroke="url(#goldGrad2)" stroke-width="5"/>
+                    <circle cx="0" cy="-16" r="7" fill="#f6f1e6" stroke="#c2a15f" stroke-width="1.4"/>
+                  </g>
+                  <g transform="translate(205,420) rotate(18)">
+                    <circle r="14" fill="none" stroke="url(#goldGrad2)" stroke-width="4.5"/>
+                    <circle cx="0" cy="-14" r="5.5" fill="#e7c8c8" stroke="#c2a15f" stroke-width="1.2"/>
+                  </g>
+                  <g transform="translate(245,398) rotate(-12)">
+                    <circle r="13" fill="none" stroke="url(#goldGrad2)" stroke-width="4"/>
+                  </g>
+
+                  <circle cx="90" cy="440" r="7" fill="#f4efe3"/>
+                  <circle cx="108" cy="452" r="6" fill="#efe9da"/>
+                  <circle cx="70" cy="452" r="5.5" fill="#f4efe3"/>
+
+                  <g transform="translate(470,400) rotate(-20)">
+                    <circle cx="0" cy="0" r="34" fill="none" stroke="#2c2523" stroke-width="7"/>
+                    <circle cx="0" cy="0" r="26" fill="#dce7e6" opacity="0.65"/>
+                    <rect x="-6" y="30" width="12" height="55" rx="4" fill="#2c2523"/>
+                  </g>
+
+                  <g opacity="0.9" transform="translate(560,120) rotate(15)">
+                    <path d="M0,140 C10,105 15,70 5,25" stroke="#8a8066" stroke-width="2.5" fill="none"/>
+                    <path d="M5,25 C25,30 38,18 50,0" stroke="#8a8066" stroke-width="2" fill="none"/>
+                    <ellipse cx="50" cy="0" rx="6" ry="9" fill="#e9e2d0" opacity="0.85"/>
+                    <ellipse cx="60" cy="8" rx="5" ry="8" fill="#e2dac4" opacity="0.8"/>
+                    <ellipse cx="8" cy="20" rx="4" ry="7" fill="#efe8d8" opacity="0.7"/>
+                  </g>
+
+                  <path d="M300,520 C360,560 440,555 520,510" stroke="url(#goldGrad2)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.85"/>
+
+                  <g fill="#f0e6cf" opacity="0.9">
+                    <path d="M620,60 l4,10 10,4 -10,4 -4,10 -4,-10 -10,-4 10,-4 z"/>
+                    <path d="M330,500 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3 z" opacity="0.7"/>
+                  </g>
+                </svg>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <span style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted);">Our Values</span>
+            <h2 style="font-family: var(--font-heading); font-size: 38px; color: var(--plum-dark);">What Sets Us Apart</h2>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <i class="fa-solid fa-gem"></i>
+                <h3>Craftsmanship</h3>
+                <p>Every piece is meticulously designed and quality-tested to meet international luxury standards.</p>
+            </div>
+            <div class="value-card">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <h3>Timeless Design</h3>
+                <p>We blend classic aesthetics with modern trends to create versatile pieces that never go out of style.</p>
+            </div>
+            <div class="value-card">
+                <i class="fa-solid fa-heart"></i>
+                <h3>Customer Delight</h3>
+                <p>Your satisfaction is at the core of everything we do, from exquisite packaging to express delivery.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Zaiy-ul-Niyab Jewellery. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

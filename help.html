@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & FAQ | PLUM Jewellery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f7f4f0;
+            --card-bg: #e6dfd5;
+            --plum-dark: #3b1b28;
+            --plum-accent: #582138;
+            --text-main: #2c2523;
+            --text-muted: #736b66;
+            --border-color: #d8cfc4;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: var(--font-body); line-height: 1.8; }
+        a { text-decoration: none; color: inherit; }
+
+        header { position: sticky; top: 0; z-index: 1000; background-color: rgba(247, 244, 240, 0.98); border-bottom: 1px solid rgba(59, 27, 40, 0.08); }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px 40px; }
+        .logo { font-family: var(--font-heading); font-size: 34px; letter-spacing: 8px; font-weight: 600; color: var(--plum-dark); }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 500; }
+
+        .help-hero { text-align: center; padding: 70px 20px 50px; background-color: var(--card-bg); }
+        .help-hero .subtitle { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+        .help-hero h1 { font-family: var(--font-heading); font-size: 48px; color: var(--plum-dark); }
+
+        .faq-container { max-width: 850px; margin: 60px auto; padding: 0 30px; }
+
+        .faq-item {
+            background: #fff; border: 1px solid var(--border-color); margin-bottom: 15px; border-radius: 4px; overflow: hidden;
+        }
+        .faq-question {
+            padding: 20px 25px; font-size: 14px; font-weight: 500; color: var(--plum-dark);
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-question i { font-size: 12px; transition: transform 0.3s; }
+        .faq-answer {
+            padding: 0 25px 20px; font-size: 13px; color: var(--text-muted); font-weight: 300; display: none;
+            border-top: 1px solid #f0f0f0; padding-top: 15px;
+        }
+
+        .faq-item.active .faq-answer { display: block; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        .support-card {
+            text-align: center; background: var(--card-bg); padding: 40px; margin-top: 60px; border: 1px solid var(--border-color);
+        }
+        .support-card h3 { font-family: var(--font-heading); font-size: 28px; margin-bottom: 10px; }
+        .support-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
+        .btn-contact {
+            display: inline-block; padding: 12px 30px; background: var(--plum-dark); color: #fff;
+            font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        footer { background-color: var(--plum-dark); color: #d8cfc4; text-align: center; padding: 30px 20px; font-size: 11px; margin-top: 80px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">zaib-ul-dahab</a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="help.html">Help</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="help-hero">
+        <div class="subtitle">ASSISTANCE & FAQS</div>
+        <h1>How Can We Help?</h1>
+    </section>
+
+    <div class="faq-container">
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>How long does shipping take?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Standard shipping across Pakistan takes 3 to 5 business days. Express shipping options are also available at checkout for major cities.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>What is your return and exchange policy?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                We offer a 7-day hassle-free return or exchange policy for unused items in their original luxury packaging with proof of purchase.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Are the jewellery pieces tarnish-resistant?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Yes, our pieces are premium-plated and crafted to resist tarnishing. However, to maintain long-lasting shine, we recommend keeping them away from direct perfume and moisture.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>What payment methods do you accept?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                We accept Cash on Delivery (COD), Direct Bank Transfer, and all major Debit/Credit Cards.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Do you offer custom sizing for rings or bracelets?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Yes! Please reach out to us via our Contact Page or WhatsApp with your exact measurements, and our artisans will assist you.
+            </div>
+        </div>
+
+        <div class="support-card">
+            <h3>Still Need Assistance?</h3>
+            <p>Our customer service team is available to help you with any queries.</p>
+            <a href="contact.html" class="btn-contact">Contact Customer Care</a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 PLUM Jewellery. All Rights Reserved.
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
